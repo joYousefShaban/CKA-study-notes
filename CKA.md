@@ -1,8 +1,8 @@
 # 🎯 CKA Plan — 25 Dec 2025 → 5 Jan 2026
 
-**Exam aim:** **5 Jan 2026**  
+**Exam aim:** **~5–10 Jan 2026** — plan still targets **5 Jan**; use **6–10 Jan** as buffer if needed  
 **Status:** CKAD **98/100**; CKA course completed through **Cluster Maintenance**; next video = **Security – Section Introduction**  
-**Target:** **90+**  
+**Target:** **~75+**
 **Strategy:** Skip CKAD-overlap theory → do CKA-specific labs fast → Security + Storage + Networking + Cluster Maintenance + Troubleshooting → Mocks/Killer.sh → weak-area review.  
 **Assumption:** 6–8 focused hours/day. If you only have 4h/day, cut Helm/Kustomize/CRD/Operator videos first — never cut Troubleshooting/Security/Networking labs.
 
@@ -50,7 +50,7 @@
 - **Mumshad mocks:** **85–90+**
 - **Killer.sh:** **60–70+ first pass is acceptable**, but every mistake reviewed
 - **Weak-area retries:** **all failed labs redone**
-- **Exam target:** **90+**
+- **Exam target:** **~75+**
 
 ## 🚫 Stop Rules
 
@@ -85,3 +85,15 @@ kubectl configuration could be found in `/var/lib/kubelet/config.yaml` Or `ps au
 > https://www.udemy.com/course/certified-kubernetes-administrator-with-practice-tests/learn/lecture/48755033#overview
 `kubeadm join` command for manual Horizonal scaling
 `Cluster AutoScaler` obj for automated Scaling
+
+# TODO: practice cluster upgrading & etcd backup
+
+# Tip: when resorting etcd, make sure to use --data-dir to forward new store to a new dir (ex: etcd-from-backup). Afterwards, change only the volume path in etcd.yaml (no need to change volumeMount & --data-dir in commands)
+
+# Note: For Kubernetes CSR spec.request, encode as a single line: `base64 -w 0 akshay.csr` (-w 0 disables line wrapping on GNU base64; tr -d "\n" is the portable alternative.)
+
+# Reminder:
+> alias k=kubectl # defines alias/shortcut for kubectl command
+> export KUBECONFIG=/path # defines an envVar that's avaliable for current shell only / temp
+> echo 'export KUBECONFIG=/path/to/kubeconfig' >> ~/.bashrc # defines an envVar that's avaliable for new shells / Persistent
+
