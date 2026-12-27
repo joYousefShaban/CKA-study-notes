@@ -80,6 +80,8 @@ kubectl configuration could be found in `/var/lib/kubelet/config.yaml` Or `ps au
 
 #TODO: learn custom-columns command. Super helpful & easy!
 
+#Note: manual scheduling bypasses taints & tolerations, ex: (setting `nodeName` as controller plane would schedule it regardless if there was a taint)
+
 > https://www.udemy.com/course/certified-kubernetes-administrator-with-practice-tests/learn/lecture/14295628 # Before exam: double check scheduling phases and extention possabilities
 
 > https://www.udemy.com/course/certified-kubernetes-administrator-with-practice-tests/learn/lecture/48755033#overview
