@@ -197,9 +197,6 @@ Only learn what these commands do.
 | `df -h` | Show mounted filesystem usage. |
 | `mount` | Mount a filesystem. |
 | `umount` | Unmount a filesystem. |
-| `blkid` | Show filesystem type and UUID. |
-| `fdisk -l` | Inspect disk partitions. |
-| `mkfs.ext4` | Create an ext4 filesystem (destructive). |
 
 Basic storage structure:
 
@@ -211,7 +208,6 @@ Example:
 
 ```bash
 lsblk
-sudo mkdir -p /mnt/data
 sudo mount /dev/sdb1 /mnt/data
 df -h
 ```
