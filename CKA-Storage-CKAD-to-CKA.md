@@ -165,11 +165,11 @@ Important:
 
 ## 5. Filesystem vs. Block Volumes
 
-Two Kubernetes volume modes:
+Kubernetes supports two volume modes:
 
 **Filesystem (default):**
-- Filesystem such as ext4 or XFS.
-- Mounted as a directory.
+- Provides a ready-to-use filesystem (e.g., ext4).
+- Mounted as a directory inside the container.
 - Uses `volumeMounts`.
 
 ```yaml
@@ -177,15 +177,26 @@ volumeMode: Filesystem
 ```
 
 **Block:**
-- Exposes a raw block device.
+- Exposes a raw disk device to the container.
 - No filesystem is mounted by Kubernetes.
-- Uses `volumeDevices`, not `volumeMounts`.
+- Uses `volumeDevices` instead of `volumeMounts`.
+- The application manages the raw device.
+
+```yaml
+volumeMode: Block
+```
+
+Example inside a container spec:
 
 ```yaml
 volumeDevices:
   - name: data
     devicePath: /dev/data
 ```
+
+Remember:
+- Filesystem = Ready-to-use directory.
+- Block = Raw disk device managed by the application.
 
 ## 6. Essential Linux Storage Commands
 
