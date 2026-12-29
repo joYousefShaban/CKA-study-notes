@@ -99,3 +99,15 @@ kubectl configuration could be found in `/var/lib/kubelet/config.yaml` Or `ps au
 > export KUBECONFIG=/path # defines an envVar that's avaliable for current shell only / temp
 > echo 'export KUBECONFIG=/path/to/kubeconfig' >> ~/.bashrc # defines an envVar that's avaliable for new shells / Persistent
 
+### Linux Networking Commands
+
+| Command | Purpose |
+|---|---|
+| `ip link` | Show network interfaces |
+| `ip addr` | Show IP addresses |
+| `ip addr add IP/24 dev eth0` | Assign IP (`dev` = interface, `/24` = subnet prefix) |
+| `ip route` | Show routing table |
+| `ip route add NETWORK via GATEWAY` | Add route (`via` = gateway) |
+| `arp` | Show IP-to-MAC mappings |
+| `netstat -plnt` | Show listening TCP ports (`-p` = process, `-l` = listening, `-n` = numeric, `-t` = TCP) |
+| `route` | Show/manage routing table (legacy) |
