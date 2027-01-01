@@ -111,3 +111,24 @@ kubectl configuration could be found in `/var/lib/kubelet/config.yaml` Or `ps au
 | `arp` | Show IP-to-MAC mappings |
 | `netstat -plnt` | Show listening TCP ports (`-p` = process, `-l` = listening, `-n` = numeric, `-t` = TCP) |
 | `route` | Show/manage routing table (legacy) |
+
+### crictl vs systemctl
+
+**Why needed?** Useful for CKA troubleshooting when Kubernetes components or nodes are not working as expected. `crictl` inspects containers, while `systemctl` and `journalctl` help troubleshoot system services.
+
+| Tool | Command | Purpose |
+|---|---|---|
+| **crictl** | `crictl ps` | List running containers |
+| | `crictl pods` | List Pod sandboxes |
+| | `crictl images` | List images |
+| | `crictl logs <id>` | View container logs |
+| **systemctl** | `systemctl status kubelet` | Check service status |
+| | `systemctl restart kubelet` | Restart service |
+| | `systemctl stop kubelet` | Stop service |
+| **journalctl** | `journalctl -u kubelet` | View service logs |
+| | `journalctl -u kubelet -f` | Follow service logs |
+
+**Remember:**
+- `crictl` → Inspect containers.
+- `systemctl` → Manage system services.
+- `journalctl` → View system service logs.
