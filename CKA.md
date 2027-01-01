@@ -132,3 +132,7 @@ kubectl configuration could be found in `/var/lib/kubelet/config.yaml` Or `ps au
 - `crictl` → Inspect containers.
 - `systemctl` → Manage system services.
 - `journalctl` → View system service logs.
+
+
+# **Troubleshooting reminder:** If a certificate file (`.crt`) exists on the control-plane node but the component reports it missing, check the Pod's `volumeMounts` and corresponding `volumes` configuration. The file may not be mounted into the container.
+
